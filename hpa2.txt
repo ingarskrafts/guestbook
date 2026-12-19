@@ -1,0 +1,8 @@
+kubectl get hpa guestbook --watch
+NAME        REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: <unknown>/5%   1         10        0          7s
+guestbook   Deployment/guestbook   cpu: 110%/5%        1         10        1          15s
+guestbook   Deployment/guestbook   cpu: 85%/5%         1         10        4          30s
+guestbook   Deployment/guestbook   cpu: 80%/5%         1         10        8          45s
+guestbook   Deployment/guestbook   cpu: 70%/5%         1         10        10         60s
+guestbook   Deployment/guestbook   cpu: 26%/5%         1         10        10         75s

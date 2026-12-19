@@ -1,0 +1,529 @@
+[+] Building 5.1s (18/18) FINISHED                             docker:default
+ => [internal] load build definition from Dockerfile                     0.0s
+ => => transferring dockerfile: 1.19kB                                   0.0s
+ => [internal] load metadata for docker.io/library/node:20-alpine        0.9s
+ => [internal] load metadata for docker.io/library/node:20-slim          0.9s
+ => [internal] load .dockerignore                                        0.0s
+ => => transferring context: 186B                                        0.0s
+ => [builder 1/4] FROM docker.io/library/node:20-slim@sha256:f485d0d403  0.0s
+ => [internal] load build context                                        0.0s
+ => => transferring context: 1.43kB                                      0.0s
+ => [stage-1 1/8] FROM docker.io/library/node:20-alpine@sha256:effc1ee6  0.0s
+ => CACHED [stage-1 2/8] WORKDIR /app                                    0.0s
+ => CACHED [builder 2/4] WORKDIR /app                                    0.0s
+ => CACHED [builder 3/4] COPY package*.json ./                           0.0s
+ => CACHED [builder 4/4] RUN npm ci --omit=dev                           0.0s
+ => CACHED [stage-1 3/8] COPY --from=builder /app/node_modules ./node_m  0.0s
+ => CACHED [stage-1 4/8] COPY package*.json ./                           0.0s
+ => CACHED [stage-1 5/8] COPY server.js ./                               0.0s
+ => [stage-1 6/8] COPY public ./public/                                  0.0s
+ => [stage-1 7/8] RUN addgroup -g 1001 -S nodejs &&     adduser -S node  0.2s
+ => [stage-1 8/8] RUN chown -R nodeuser:nodejs /app                      3.4s
+ => exporting to image                                                   0.3s
+ => => exporting layers                                                  0.3s
+ => => writing image sha256:bdefc20ac0d5beef21e0f550427adbb51fe7e7726a0  0.0s
+ => => naming to us.icr.io/sn-labs-ingarskrafts/guestbook:v2             0.0s
+The push refers to repository [us.icr.io/sn-labs-ingarskrafts/guestbook]
+29fbbed8ade5: Pushed 
+d12cf6ae9fec: Pushed 
+22e948ef48cd: Pushed 
+1366e26a4ba4: Layer already exists 
+c77bfbf02337: Layer already exists 
+5423e1be491e: Layer already exists 
+f26cfb5b2644: Layer already exists 
+9fd30ff9d315: Layer already exists 
+875b8fb676b2: Layer already exists 
+8c0ba6a3f014: Layer already exists 
+3e01818d79cd: Layer already exists 
+v2: digest: sha256:3e1e2f61a8b80b86cca9b300498cb0a3c364e006aff555edb52ac33ad98c9422 size: 2617
+theia@theiaopenshift-ingarskrafts:/home/proj
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ theia@
+theia@theiaopenshift-ingarskrafts:/home/project$ [ ! -d 'guestbook' ] && git clone https://github.com/ibm-developer-skills-network/fqdrq-guestbook-js.git guestbook
+Cloning into 'guestbook'...
+remote: Enumerating objects: 84, done.
+remote: Counting objects: 100% (24/24), done.
+remote: Compressing objects: 100% (9/9), done.
+remote: Total 84 (delta 15), reused 18 (delta 14), pack-reused 60 (from 1)
+Receiving objects: 100% (84/84), 65.58 KiB | 13.12 MiB/s, done.
+Resolving deltas: 100% (22/22), done.
+theia@theiaopenshift-ingarskrafts:/home/project$ cd guestbook
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook$ ls
+v1
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook$ cd v1/guestbook
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git remote set-url origin https://github.com/ingarskrafts/guestbook
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git sttus
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../../Dockerfile.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git cofig --global user.name "ingarskrafts"
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git cofig --global user.email "ingarskrafts@gmail.com"
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git ad-A
+git: 'add-A' is not a git command. See 'git --help'.
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git ad A
+fatal: pathspec 'A' did not match any files
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git ad --A
+error: unknown option `A'
+usage: git add [<options>] [--] <pathspec>...
+
+    -n, --dry-run         dry run
+    -v, --verbose         be verbose
+
+    -i, --interactive     interactive picking
+    -p, --patch           select hunks interactively
+    -e, --edit            edit current diff and apply
+    -f, --force           allow adding otherwise ignored files
+    -u, --update          update tracked files
+    --renormalize         renormalize EOL of tracked files (implies -u)
+    -N, --intent-to-add   record only the fact that the path will be added later
+    -A, --all             add changes from all tracked and untracked files
+    --ignore-removal      ignore paths removed in the working tree (same as --no-all)
+    --refresh             don't add, only refresh the index
+    --ignore-errors       just skip files which cannot be added because of errors
+    --ignore-missing      check if - even missing - files are ignored in dry run
+    --sparse              allow updating entries outside of the sparse-checkout cone
+    --chmod (+|-)x        override the executable bit of the listed files
+    --pathspec-from-file <file>
+                          read pathspec from file
+    --pathspec-file-nul   with --pathspec-from-file, pathspec elements are separated with NUL character
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git ad -A
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git sttus
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   ../../Dockerfile.txt
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git comit -M "initial"
+error: unknown switch `M'
+usage: git commit [<options>] [--] <pathspec>...
+
+    -q, --quiet           suppress summary after successful commit
+    -v, --verbose         show diff in commit message template
+
+Commit message options
+    -F, --file <file>     read message from file
+    --author <author>     override author for commit
+    --date <date>         override date for commit
+    -m, --message <message>
+                          commit message
+    -c, --reedit-message <commit>
+                          reuse and edit message from specified commit
+    -C, --reuse-message <commit>
+                          reuse message from specified commit
+    --fixup [(amend|reword):]commit
+                          use autosquash formatted message to fixup or amend/reword specified commit
+    --squash <commit>     use autosquash formatted message to squash specified commit
+    --reset-author        the commit is authored by me now (used with -C/-c/--amend)
+    --trailer <trailer>   add custom trailer(s)
+    -s, --signoff         add a Signed-off-by trailer
+    -t, --template <file>
+                          use specified template file
+    -e, --edit            force edit of commit
+    --cleanup <mode>      how to strip spaces and #comments from message
+    --status              include status in commit message template
+    -S, --gpg-sign[=<key-id>]
+                          GPG sign commit
+
+Commit contents options
+    -a, --all             commit all changed files
+    -i, --include         add specified files to index for commit
+    --interactive         interactively add files
+    -p, --patch           interactively add changes
+    -o, --only            commit only specified files
+    -n, --no-verify       bypass pre-commit and commit-msg hooks
+    --dry-run             show what would be committed
+    --short               show status concisely
+    --branch              show branch information
+    --ahead-behind        compute full ahead/behind values
+    --porcelain           machine-readable output
+    --long                show status in long format (default)
+    -z, --null            terminate entries with NUL
+    --amend               amend previous commit
+    --no-post-rewrite     bypass post-rewrite hook
+    -u, --untracked-files[=<mode>]
+                          show untracked files, optional modes: all, normal, no. (Default: all)
+    --pathspec-from-file <file>
+                          read pathspec from file
+    --pathspec-file-nul   with --pathspec-from-file, pathspec elements are separated with NUL character
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git comit -m "initial"
+[main 71de392] initial
+ 1 file changed, 36 insertions(+)
+ create mode 100644 Dockerfile.txt
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git sttus
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ gitpush -u origin main
+Username for 'https://github.com': ingarskrafts
+Password for 'https://ingarskrafts@github.com': 
+Enumerating objects: 86, done.
+Counting objects: 100% (86/86), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (52/52), done.
+Writing objects: 100% (86/86), 65.84 KiB | 65.84 MiB/s, done.
+Total 86 (delta 22), reused 84 (delta 22), pack-reused 0
+remote: Resolving deltas: 100% (22/22), done.
+To https://github.com/ingarskrafts/guestbook
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ export MY_NAMESPACE=sn-labs-$USERNAME
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ npm install
+
+added 112 packages, and audited 113 packages in 3s
+
+18 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (1 moderate, 9 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ docker build . -t us.icr.io/$MY_NAMESPACE/guestbook:v1
+[+] Building 34.3s (18/18) FINISHED                             docker:default
+ => [internal] load build definition from Dockerfile                      0.1s
+ => => transferring dockerfile: 1.19kB                                    0.0s
+ => [internal] load metadata for docker.io/library/node:20-slim           1.1s
+ => [internal] load metadata for docker.io/library/node:20-alpine         1.0s
+ => [internal] load .dockerignore                                         0.0s
+ => => transferring context: 186B                                         0.0s
+ => [builder 1/4] FROM docker.io/library/node:20-slim@sha256:f485d0d403  16.6s
+ => => resolve docker.io/library/node:20-slim@sha256:f485d0d403faff59108  0.0s
+ => => sha256:c8c8d5f01aa7889c1ad87a52b5d91f95afff417 41.20MB / 41.20MB  12.5s
+ => => sha256:f485d0d403faff59108b4705195ef6fdd606eeff1a 1.93kB / 1.93kB  0.0s
+ => => sha256:e48a0a3bdd92c3e612071f975b240c26e52625cffd 6.58kB / 6.58kB  0.0s
+ => => sha256:dad67da3f26bce15939543965e09c4059533b025 28.23MB / 28.23MB  7.7s
+ => => sha256:8378ad7fe587196cf9250457c2ebecaea9ab60a938 3.31kB / 3.31kB  0.5s
+ => => sha256:63f1c9356ab294ea2d99ba0a2bada9feb13f7e593b 1.71MB / 1.71MB  1.5s
+ => => sha256:6a4104b2adf35f2212a0789a4d260bf9edb5d62bc9630f 447B / 447B  2.0s
+ => => extracting sha256:dad67da3f26bce15939543965e09c4059533b025f707aad  3.6s
+ => => extracting sha256:8378ad7fe587196cf9250457c2ebecaea9ab60a938f903d  0.0s
+ => => extracting sha256:c8c8d5f01aa7889c1ad87a52b5d91f95afff417add63875  3.6s
+ => => extracting sha256:63f1c9356ab294ea2d99ba0a2bada9feb13f7e593b29489  0.1s
+ => => extracting sha256:6a4104b2adf35f2212a0789a4d260bf9edb5d62bc9630f5  0.0s
+ => [stage-1 1/8] FROM docker.io/library/node:20-alpine@sha256:effc1ee6  24.2s
+ => => resolve docker.io/library/node:20-alpine@sha256:effc1ee6b93c4db0a  0.0s
+ => => sha256:effc1ee6b93c4db0aab5729f3bc25d9df841e9b88e 1.72kB / 1.72kB  0.0s
+ => => sha256:2215267afb33d93392d8d16b41c461a569bf52a442 6.18kB / 6.18kB  0.0s
+ => => sha256:38a8310d387e375e0ec6fabe047a9149e8eb214073 3.64MB / 3.64MB  3.4s
+ => => extracting sha256:38a8310d387e375e0ec6fabe047a9149e8eb214073db9f4  0.3s
+ => => sha256:65052e355180ad17acd4b61613338090c587b93 42.54MB / 42.54MB  15.5s
+ => => sha256:9cf3157062e6e87bb84921361434e0c930e8f73584 1.26MB / 1.26MB  9.2s
+ => => sha256:dcfb660a4e70b11e73b64689666db5db05706d6d6a9bb9 446B / 446B  9.7s
+ => => extracting sha256:65052e355180ad17acd4b61613338090c587b931124cd29  2.3s
+ => => extracting sha256:9cf3157062e6e87bb84921361434e0c930e8f73584eb061  0.1s
+ => => extracting sha256:dcfb660a4e70b11e73b64689666db5db05706d6d6a9bb95  0.0s
+ => [internal] load build context                                         0.0s
+ => => transferring context: 139.37kB                                     0.0s
+ => [builder 2/4] WORKDIR /app                                            7.6s
+ => [builder 3/4] COPY package*.json ./                                   0.0s
+ => [stage-1 2/8] WORKDIR /app                                            0.0s
+ => [builder 4/4] RUN npm ci --omit=dev                                   2.6s
+ => [stage-1 3/8] COPY --from=builder /app/node_modules ./node_modules    0.4s
+ => [stage-1 4/8] COPY package*.json ./                                   0.1s
+ => [stage-1 5/8] COPY server.js ./                                       0.0s
+ => [stage-1 6/8] COPY public ./public/                                   0.0s
+ => [stage-1 7/8] RUN addgroup -g 1001 -S nodejs &&     adduser -S nodeu  0.2s
+ => [stage-1 8/8] RUN chown -R nodeuser:nodejs /app                       4.7s
+ => exporting to image                                                    0.6s
+ => => exporting layers                                                   0.6s
+ => => writing image sha256:e8c122c54f8c9439d92d34f914d668659f455a1499aa  0.0s
+ => => naming to us.icr.io/sn-labs-ingarskrafts/guestbook:v1              0.0s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ docker push us.icr.io/$MY_NAMESPACE/guestbook:v1
+The push refers to repository [us.icr.io/sn-labs-ingarskrafts/guestbook]
+c08a2c0000ae: Pushed 
+56f02eb6bad9: Pushed 
+ab01bd71ac51: Pushed 
+1366e26a4ba4: Pushed 
+c77bfbf02337: Pushed 
+5423e1be491e: Pushed 
+f26cfb5b2644: Pushed 
+9fd30ff9d315: Pushed 
+875b8fb676b2: Pushed 
+8c0ba6a3f014: Pushed 
+3e01818d79cd: Pushed 
+v1: digest: sha256:74fa95b8a07421b5829efd67441a3df310d3c7a5dab9e6b78b278b0b77e12407 size: 2617
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ ibmclotheia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ ibmcloud cr images
+Listing images...
+
+Repository                                                               Tag                                                                           Digest         Namespace              Created        Size     Security status   
+us.icr.io/sn-labs-ingarskrafts/guestbook                                 v1                                                                            74fa95b8a074   sn-labs-ingarskrafts   1 minute ago   49 MB    -
+us.icr.io/sn-labsassets/categories-watson-nlp-runtime                    latest                                                                        6b01b1e5527b   sn-labsassets          4 years ago    3.1 GB   -
+us.icr.io/sn-labsassets/classification-watson-nlp-runtime                latest                                                                        dbd407898549   sn-labsassets          4 years ago    4.0 GB   -
+us.icr.io/sn-labsassets/concepts-watson-nlp-runtime                      latest                                                                        1e4741f10569   sn-labsassets          4 years ago    3.2 GB   -
+us.icr.io/sn-labsassets/custom-watson-nlp-runtime                        latest                                                                        f6513e19a33d   sn-labsassets          4 years ago    6.5 GB   -
+us.icr.io/sn-labsassets/detag-watson-nlp-runtime                         latest                                                                        38916c2119fc   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/emotion-watson-nlp-runtime                       latest                                                                        1c9de1d27318   sn-labsassets          4 years ago    4.0 GB   -
+us.icr.io/sn-labsassets/entity-mentions-bert-watson-nlp-runtime          latest                                                                        57d92957214f   sn-labsassets          4 years ago    3.8 GB   -
+us.icr.io/sn-labsassets/entity-mentions-bilstm-watson-nlp-runtime        latest                                                                        76dbd3bdb12b   sn-labsassets          4 years ago    2.9 GB   -
+us.icr.io/sn-labsassets/entity-mentions-rbr-multi-watson-nlp-runtime     latest                                                                        577399d7b4e7   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/entity-mentions-rbr-watson-nlp-runtime           latest                                                                        506cc92ecd3f   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/entity-mentions-sire-watson-nlp-runtime          latest                                                                        cd4e48efd3f6   sn-labsassets          4 years ago    2.8 GB   -
+us.icr.io/sn-labsassets/entity-mentions-transformer-watson-nlp-runtime   latest                                                                        0584c56563ce   sn-labsassets          4 years ago    3.8 GB   -
+us.icr.io/sn-labsassets/instructions-splitter                            latest                                                                        2af122cfe4ee   sn-labsassets          5 years ago    21 MB    -
+us.icr.io/sn-labsassets/istio-examples-bookinfo-details-v1               1.17.0                                                                        85819dbebb6d   sn-labsassets          4 years ago    62 MB    -
+us.icr.io/sn-labsassets/istio-examples-bookinfo-productpage-v1           1.17.0                                                                        4c58e1fbe731   sn-labsassets          4 years ago    68 MB    -
+us.icr.io/sn-labsassets/istio-examples-bookinfo-ratings-v1               1.17.0                                                                        f529526d2807   sn-labsassets          4 years ago    57 MB    -
+us.icr.io/sn-labsassets/istio-examples-bookinfo-reviews-v3               1.17.0                                                                        0b37c5a396f7   sn-labsassets          4 years ago    415 MB   -
+us.icr.io/sn-labsassets/keywords-watson-nlp-runtime                      latest                                                                        e2b9dc471ae0   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/lang-detect-watson-nlp-runtime                   latest                                                                        4d3b44e72af0   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/llmchatbot-demo                                  latest                                                                        b0c45851acbe   sn-labsassets          3 years ago    5.1 GB   -
+us.icr.io/sn-labsassets/nginx                                            1.25.1                                                                        73e957703f12   sn-labsassets          3 years ago    71 MB    -
+us.icr.io/sn-labsassets/nginx                                            latest                                                                        73e957703f12   sn-labsassets          3 years ago    71 MB    -
+us.icr.io/sn-labsassets/nginx                                            sha256-85eabf2757cb5b5b84248d7feb019079501dfd8691fc79b8b1d0ff1591a6270b.sig   9a38ca67e16d   sn-labsassets          -              308 B    -
+us.icr.io/sn-labsassets/nginx                                            signed                                                                        85eabf2757cb   sn-labsassets          3 years ago    67 MB    -
+us.icr.io/sn-labsassets/nginx                                            unsigned                                                                      73e957703f12   sn-labsassets          3 years ago    71 MB    -
+us.icr.io/sn-labsassets/noun-phrases-watson-nlp-runtime                  latest                                                                        c696f6af9797   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/openshift-console-auth-proxy                     0.0.1                                                                         f3cd15bd3584   sn-labsassets          6 years ago    355 MB   -
+us.icr.io/sn-labsassets/pgadmin-theia                                    latest                                                                        0adf67ad81a3   sn-labsassets          5 years ago    101 MB   -
+us.icr.io/sn-labsassets/phpmyadmin                                       latest                                                                        b66c30786353   sn-labsassets          5 years ago    163 MB   -
+us.icr.io/sn-labsassets/relations-sire-watson-nlp-runtime                latest                                                                        65c2e74995d5   sn-labsassets          4 years ago    2.8 GB   -
+us.icr.io/sn-labsassets/relations-transformer-watson-nlp-runtime         latest                                                                        18ffd6c35726   sn-labsassets          4 years ago    3.6 GB   -
+us.icr.io/sn-labsassets/relations-watson-nlp-runtime                     latest                                                                        3547dcc15c43   sn-labsassets          4 years ago    3.6 GB   -
+us.icr.io/sn-labsassets/sentiment-bert-watson-nlp-runtime                latest                                                                        b7f6814ca014   sn-labsassets          4 years ago    3.7 GB   -
+us.icr.io/sn-labsassets/sentiment-cnn-watson-nlp-runtime                 latest                                                                        d89e9fbfccf1   sn-labsassets          4 years ago    2.8 GB   -
+us.icr.io/sn-labsassets/sentiment-watson-nlp-runtime                     latest                                                                        a0b76bd2dad7   sn-labsassets          4 years ago    4.2 GB   -
+us.icr.io/sn-labsassets/speech-standalone                                latest                                                                        635f94bc2c1c   sn-labsassets          4 years ago    3.7 GB   -
+us.icr.io/sn-labsassets/syntax-watson-nlp-runtime                        latest                                                                        332c147eb437   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/tts-standalone                                   latest                                                                        56ce85280714   sn-labsassets          4 years ago    3.7 GB   -
+us.icr.io/sn-labsassets/tts-standalone-full                              latest                                                                        0285cd4b20bd   sn-labsassets          3 years ago    5.4 GB   -
+us.icr.io/sn-labsassets/watson-nlp-runtime                               1.0.18                                                                        0cbcbd5bde0e   sn-labsassets          4 years ago    2.7 GB   -
+us.icr.io/sn-labsassets/watson-nlp_syntax_izumo_lang_en_stock            1.0.7                                                                         362ba4b6ef00   sn-labsassets          4 years ago    14 MB    -
+us.icr.io/sn-labsassets/watson-nlp_syntax_izumo_lang_fr_stock            1.0.7                                                                         2d47c44882c7   sn-labsassets          4 years ago    14 MB    -
+
+OK
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git add -A
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   ../../crimages.txt
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ ibmcloud cr namespaces
+Listing namespaces for account 'QuickLabs - IBM Skills Network' in registry 'us.icr.io'...
+
+Namespace              
+sn-labs-ingarskrafts
+sn-labsassets
+
+OK
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl apply -f deployment.yml
+Error from server (BadRequest): error when creating "deployment.yml": Deployment in version "v1" cannot be handled as a Deployment: strict decoding error: unknown field "replicas"
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl apply -f deployment.yml
+deployment.apps/guestbook created
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl autoscale deployment guestbook --cpu-percent=5 --min=1 --max=10
+horizontalpodautoscaler.autoscaling/guestbook autoscaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 10%/5%   1         10        2          48s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 7%/5%   1         10        4          102s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 3%/5%   1         10        10         2m13s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl autoscale deployment guestbook --cpu-percent=5 --min=1 --max=10
+Error from server (AlreadyExists): horizontalpodautoscalers.autoscaling "guestbook" already exists
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 6%/5%   1         10        10         3m25s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl delete hpa guestbook
+horizontalpodautoscaler.autoscaling "guestbook" deleted
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+Error from server (NotFound): horizontalpodautoscalers.autoscaling "guestbook" not found
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl scale deployment guestbook --replicas=0
+deployment.apps/guestbook scaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ while true; do
+  REPLICAS=$(kubectl get deployment guestbook -o jsonpath='{.status.replicas}')
+  if [ "${REPLICAS:-0}" = "0" ]; then
+    echo "Deployment has 0 replicas!"
+    break
+  fi
+  sleep 1
+done
+Deployment has 0 replicas!
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ sleep 10
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl autoscale deployment guestbook --cpu-percent=5 --min=1 --max=10
+horizontalpodautoscaler.autoscaling/guestbook autoscaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: <unknown>/5%   1         10        0          4s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get pods -w
+NAME                                     READY   STATUS    RESTARTS   AGE
+openshift-web-console-694d689cc7-fxw8b   2/2     Running   0          60m
+openshift-web-console-694d689cc7-xqh9x   2/2     Running   0          60m
+^Ctheia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git mmit -m "aaa"
+[main c17dab8] aaa
+ 1 file changed, 48 insertions(+)
+ create mode 100644 crimages.txt
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   deployment.yml
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../../app.txt
+        ../../hpa.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   deployment.yml
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        ../../app.txt
+        ../../hpa.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git add -A
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   ../../app.txt
+        new file:   ../../hpa.txt
+        modified:   deployment.yml
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git commit -m "a"
+[main bd8e1af] a
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 app.txt
+ create mode 100644 hpa.txt
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ git push -u origin main
+Username for 'https://github.com': ingarskrafts
+Password for 'https://ingarskrafts@github.com': 
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (9/9), done.
+Writing objects: 100% (10/10), 2.64 KiB | 2.64 MiB/s, done.
+Total 10 (delta 3), reused 1 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (3/3), completed with 2 local objects.
+To https://github.com/ingarskrafts/guestbook
+   71de392..bd8e1af  main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get deployments
+kubectl get pods
+kubectl get hpa
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+guestbook               0/0     0            0           41m
+openshift-web-console   2/2     2            2           82m
+NAME                                     READY   STATUS    RESTARTS   AGE
+openshift-web-console-694d689cc7-fxw8b   2/2     Running   0          82m
+openshift-web-console-694d689cc7-xqh9x   2/2     Running   0          82m
+NAME        REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: <unknown>/5%   1         10        0          28m
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl delete hpa guestbook
+horizontalpodautoscaler.autoscaling "guestbook" deleted
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl scale deployment guestbook --replicas=1
+deployment.apps/guestbook scaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl rollout status deployment/guestbook --timeout=120s
+deployment "guestbook" successfully rolled out
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook --watch
+Error from server (NotFound): horizontalpodautoscalers.autoscaling "guestbook" not found
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook --watch
+Error from server (NotFound): horizontalpodautoscalers.autoscaling "guestbook" not found
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl scale deployment guestbook --replicas=1
+deployment.apps/guestbook scaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl autoscale deployment guestbook --cpu-percent=5 --min=1 --max=10
+horizontalpodautoscaler.autoscaling/guestbook autoscaled
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook --watch
+NAME        REFERENCE              TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: <unknown>/5%   1         10        0          7s
+guestbook   Deployment/guestbook   cpu: 110%/5%        1         10        1          15s
+guestbook   Deployment/guestbook   cpu: 85%/5%         1         10        4          30s
+guestbook   Deployment/guestbook   cpu: 80%/5%         1         10        8          45s
+guestbook   Deployment/guestbook   cpu: 70%/5%         1         10        10         60s
+guestbook   Deployment/guestbook   cpu: 26%/5%         1         10        10         75s
+guestbook   Deployment/guestbook   cpu: 19%/5%         1         10        10         90s
+guestbook   Deployment/guestbook   cpu: 18%/5%         1         10        10         105s
+kubectl get hpa guestbook
+
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 18%/5%   1         10        10         119s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ kubectl get hpa guestbook
+NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+guestbook   Deployment/guestbook   cpu: 12%/5%   1         10        10         3m7s
+theia@theiaopenshift-ingarskrafts:/home/project/guestbook/v1/guestbook$ docker build . -t us.icr.io/$MY_NAMESPACE/guestbook:v2 && docker push us.icr.io/$MY_NAMESPACE/guestbook:v2
+[+] Building 5.1s (18/18) FINISHED                             docker:default
+ => [internal] load build definition from Dockerfile                     0.0s
+ => => transferring dockerfile: 1.19kB                                   0.0s
+ => [internal] load metadata for docker.io/library/node:20-alpine        0.9s
+ => [internal] load metadata for docker.io/library/node:20-slim          0.9s
+ => [internal] load .dockerignore                                        0.0s
+ => => transferring context: 186B                                        0.0s
+ => [builder 1/4] FROM docker.io/library/node:20-slim@sha256:f485d0d403  0.0s
+ => [internal] load build context                                        0.0s
+ => => transferring context: 1.43kB                                      0.0s
+ => [stage-1 1/8] FROM docker.io/library/node:20-alpine@sha256:effc1ee6  0.0s
+ => CACHED [stage-1 2/8] WORKDIR /app                                    0.0s
+ => CACHED [builder 2/4] WORKDIR /app                                    0.0s
+ => CACHED [builder 3/4] COPY package*.json ./                           0.0s
+ => CACHED [builder 4/4] RUN npm ci --omit=dev                           0.0s
+ => CACHED [stage-1 3/8] COPY --from=builder /app/node_modules ./node_m  0.0s
+ => CACHED [stage-1 4/8] COPY package*.json ./                           0.0s
+ => CACHED [stage-1 5/8] COPY server.js ./                               0.0s
+ => [stage-1 6/8] COPY public ./public/                                  0.0s
+ => [stage-1 7/8] RUN addgroup -g 1001 -S nodejs &&     adduser -S node  0.2s
+ => [stage-1 8/8] RUN chown -R nodeuser:nodejs /app                      3.4s
+ => exporting to image                                                   0.3s
+ => => exporting layers                                                  0.3s
+ => => writing image sha256:bdefc20ac0d5beef21e0f550427adbb51fe7e7726a0  0.0s
+ => => naming to us.icr.io/sn-labs-ingarskrafts/guestbook:v2             0.0s
+The push refers to repository [us.icr.io/sn-labs-ingarskrafts/guestbook]
+29fbbed8ade5: Pushed 
+d12cf6ae9fec: Pushed 
+22e948ef48cd: Pushed 
+1366e26a4ba4: Layer already exists 
+c77bfbf02337: Layer already exists 
+5423e1be491e: Layer already exists 
+f26cfb5b2644: Layer already exists 
+9fd30ff9d315: Layer already exists 
+875b8fb676b2: Layer already exists 
+8c0ba6a3f014: Layer already exists 
+3e01818d79cd: Layer already exists 
+v2: digest: sha256:3e1e2f61a8b80b86cca9b300498cb0a3c364e006aff555edb52ac33ad98c9422 size: 2617
